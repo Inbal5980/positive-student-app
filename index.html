@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פסיכולוגיה חיובית - אפליקציה לתלמידים</title>
+<meta name="claude:search" content="אפליקציית תרגול לתלמידים בפסיכולוגיה חיובית: חידות מילים, שיחה עם דמות בשם נועה, משחק מיון של שלוש גישות, כרטיסיות חזרה ובוחן קצר. עיצוב צבעוני לטלפון.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0920;--coral:#ff6b6b;--gold:#ffd166;--mint:#4ef0c0;--violet:#8b6cff;--white:#fdfbff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--white);font-family:Rubik,Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.scene{position:fixed;inset:0;display:none;overflow:auto}
+.scene.on{display:flex;animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:scale(1.04);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:ken 24s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1)}to{transform:scale(1.14) translate(1.5%,-1.5%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,9,32,.96) 20%,rgba(11,9,32,.55) 60%,rgba(11,9,32,.25))}
+.wrap{position:relative;z-index:2;margin:auto;width:min(1200px,92vw);padding:5vh 0 13vh;display:flex;flex-direction:column;gap:3vh;align-items:center;text-align:center}
+.side{align-items:flex-start;text-align:right;margin-inline-start:6vw}
+.aura{position:absolute;inset:-20%;background:radial-gradient(40% 40% at 75% 30%,rgba(139,108,255,.45),transparent 70%),radial-gradient(35% 35% at 20% 75%,rgba(255,107,107,.32),transparent 70%),radial-gradient(30% 30% at 50% 90%,rgba(78,240,192,.18),transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,-4%) rotate(8deg)}}
+h1{font-weight:900;font-size:clamp(44px,8.5vw,128px);line-height:1}
+h2{font-weight:900;font-size:clamp(32px,5vw,74px);line-height:1.12}
+p{font-size:clamp(18px,2.1vw,32px);line-height:1.5;font-weight:300;max-width:30em}
+.grad{background:linear-gradient(90deg,var(--gold),var(--coral),var(--violet),var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-300% 0}}
+.tag{font-size:clamp(14px,1.3vw,20px);color:var(--mint);font-weight:600}
+.btn{padding:.7em 1.6em;border-radius:99px;background:linear-gradient(100deg,var(--coral),var(--violet));font-weight:600;font-size:clamp(17px,1.7vw,26px);box-shadow:0 10px 40px rgba(139,108,255,.45);transition:transform .2s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:28px;backdrop-filter:blur(16px);padding:3vh 2.4vw}
+.phone{position:relative;width:min(400px,88vw);height:min(720px,80vh);border-radius:52px;background:#000;padding:12px;box-shadow:0 0 0 2px #3a3552,0 40px 100px rgba(0,0,0,.7),0 0 120px rgba(139,108,255,.35);flex:none;transform:rotate(-2deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-1deg) translateY(-12px)}}
+.screen{height:100%;border-radius:42px;background:linear-gradient(170deg,#1c1746,#110e2b);display:flex;flex-direction:column;overflow:hidden}
+.head{padding:26px 20px 12px;display:flex;gap:12px;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);text-align:right}
+.ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--violet));display:grid;place-items:center;font-weight:900;font-size:22px}
+.chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.msg{max-width:84%;padding:11px 16px;border-radius:22px;font-size:19px;line-height:1.4;text-align:right;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.msg.noa{align-self:flex-start;background:#322b66;border-bottom-right-radius:6px}
+.msg.me{align-self:flex-end;background:var(--mint);color:#06251c;font-weight:600;border-bottom-left-radius:6px}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.7)}}
+.dots{align-self:flex-start;background:#322b66;border-radius:22px;padding:14px 18px;display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2;transform:translateY(-4px)}}
+.duo{flex-direction:row;justify-content:space-between;text-align:right;gap:4vw}
+.duo>.col{display:flex;flex-direction:column;gap:3vh;align-items:flex-start}
+@media(max-width:860px){.duo{flex-direction:column}}
+.notif{display:flex;gap:16px;align-items:center;text-align:right;animation:ring 3s ease-in-out infinite}
+@keyframes ring{0%,80%,100%{transform:none}84%{transform:translateX(-10px) rotate(-1deg)}88%{transform:translateX(10px) rotate(1deg)}92%{transform:translateX(-6px)}}
+.cards{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center;width:100%}
+.counter{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(320px,42vw)}
+.tube{height:30vh;width:110px;border-radius:60px;background:rgba(255,255,255,.1);display:flex;align-items:flex-end;overflow:hidden}
+.tube i{display:block;width:100%;height:0;transition:height .6s cubic-bezier(.2,1.4,.4,1)}
+.num{font-size:64px;font-weight:900}
+.round{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.16);font-size:30px}
+.word{display:inline-block;opacity:0;animation:word .6s forwards}
+@keyframes word{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.story{font-size:clamp(17px,1.6vw,25px);line-height:1.6;max-width:36em;text-align:right;background:rgba(255,255,255,.9);border-radius:22px;padding:2vh 1.6vw}
+.story p{font-size:inherit;line-height:inherit;margin:0 0 .5em;max-width:none}
+.meter{width:min(520px,80vw);height:26px;border-radius:20px;background:rgba(255,255,255,.18);overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--coral),var(--gold),var(--mint));transition:width .5s}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-22px) rotate(-.6deg)}40%,80%{transform:translateX(22px) rotate(.6deg)}}
+.flash{animation:flash 1s}
+@keyframes flash{10%{filter:brightness(4) saturate(2)}}
+.night{filter:brightness(.25) saturate(.2) hue-rotate(40deg);transition:filter 3s}
+.night.day{filter:none}
+.thought{width:min(340px,86vw);min-height:210px;perspective:900px;background:none}
+.thought b{display:block;position:relative;width:100%;height:100%;min-height:210px;transition:transform .8s;transform-style:preserve-3d;font-weight:400}
+.thought.f b{transform:rotateY(180deg)}
+.thought span{position:absolute;inset:0;border-radius:26px;display:grid;place-items:center;padding:20px;font-size:clamp(19px,2vw,28px);backface-visibility:hidden;line-height:1.4}
+.thought span:first-child{background:linear-gradient(150deg,#3a2f6b,#201a44);border:1px solid #6b5bb5}
+.thought span:last-child{background:linear-gradient(150deg,var(--mint),var(--gold));color:#111;transform:rotateY(180deg);font-weight:600}
+.opts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:560px}
+.opt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:16px 20px;text-align:right;font-size:clamp(17px,1.6vw,23px);transition:.2s}
+.opt:hover{background:rgba(255,255,255,.22);transform:translateX(-8px)}
+nav{position:fixed;bottom:2.4vh;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;z-index:8}
+nav button{background:rgba(255,255,255,.14);border-radius:99px;padding:9px 22px;backdrop-filter:blur(8px)}
+#dots{display:flex;gap:7px}#dots i{width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.28);transition:.4s}#dots i.on{width:30px;background:var(--gold)}
+#notes{position:fixed;top:2vh;right:2vw;left:2vw;margin:auto;max-width:760px;background:#fff;color:#16132e;border-radius:18px;padding:18px 24px;font-size:18px;line-height:1.55;z-index:9;display:none;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;direction:rtl;min-height:66px}
+.tile{width:58px;height:66px;border-radius:14px;background:var(--white);color:var(--ink);font-size:34px;font-weight:900;box-shadow:0 6px 0 #9c93c9}
+.tile.used{opacity:.15;box-shadow:none}
+.slot{width:52px;height:62px;border-bottom:5px solid var(--gold);font-size:36px;font-weight:900;display:grid;place-items:center}
+.paper{width:min(1000px,92vw);text-align:right;color:#1d1a3d;border-radius:18px;padding:3vh 3.4vw 3vh 2vw;padding-right:max(56px,5vw);background:linear-gradient(270deg,transparent 38px,#ff8a8a 38px,#ff8a8a 41px,transparent 41px),repeating-linear-gradient(#fffdf4 0 43px,#cfe0f5 43px 44px);box-shadow:0 30px 80px rgba(0,0,0,.55);transform:rotate(.6deg);font-size:clamp(17px,1.65vw,24px);line-height:44px}
+.paper h3{font-size:1.25em;color:#5b3fd6}.paper b{background:linear-gradient(transparent 58%,#ffe27a 58%)}.paper .q{color:#b8325a;font-weight:600}
+.roots{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}.roots .thought,.roots .thought b{min-height:250px}
+.paper p{margin:0}
+.comic{width:96vw;padding:2vh 0 11vh;gap:1.5vh}.comic img{max-width:100%;height:70vh;object-fit:contain;cursor:pointer;filter:drop-shadow(0 14px 30px rgba(90,50,120,.3))}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.word{opacity:1}}
+
+/* ---- bright theme ---- */
+:root{--ink:#2b1e5c;--gold:#b85f00;--coral:#ef3d7b;--mint:#007d70;--violet:#7048e8;--white:#2b1e5c}
+html,body{background:#fff6e4}
+.scene{background:linear-gradient(135deg,#fff1b8 0%,#ffdcea 48%,#cdeeff 100%)}
+.aura{background:radial-gradient(38% 38% at 82% 18%,rgba(255,190,0,.6),transparent 70%),radial-gradient(34% 34% at 14% 82%,rgba(255,82,140,.42),transparent 70%),radial-gradient(32% 32% at 16% 14%,rgba(0,205,180,.4),transparent 70%),radial-gradient(34% 34% at 84% 86%,rgba(125,95,255,.32),transparent 70%)}
+p{font-weight:400}
+.grad{background-image:linear-gradient(90deg,#f26b00,#ef3d7b,#7048e8,#f26b00)}
+.shade{background:linear-gradient(270deg,rgba(255,248,232,.95) 30%,rgba(255,248,232,.55) 52%,rgba(255,248,232,0) 74%)}
+.glass{background:rgba(255,255,255,.82);border:2px solid #fff;box-shadow:0 14px 40px rgba(140,70,160,.18)}
+.btn{color:#fff;background:linear-gradient(100deg,#f26b00,#ef3d7b);box-shadow:0 10px 30px rgba(239,61,123,.35)}
+nav button,.round{background:#fff;box-shadow:0 5px 18px rgba(90,50,140,.18)}
+#dots i{background:rgba(43,30,92,.2)}#dots i.on{background:#f26b00}
+.tube{background:#fff;box-shadow:inset 0 0 0 3px #eadfff}
+.meter{background:rgba(43,30,92,.13)}
+.opt{background:#fff;border:2px solid #ffc4da;box-shadow:0 6px 18px rgba(140,70,160,.12)}.opt:hover{background:#fff0f6}
+.phone{background:#fff;box-shadow:0 0 0 4px #ff9dc0,0 34px 80px rgba(160,60,130,.3)}
+.screen{background:linear-gradient(170deg,#dff5ff,#fff0f7)}
+.head{border-color:rgba(43,30,92,.1)}.ava{color:#fff}
+.msg.noa,.dots{background:#fff;box-shadow:0 4px 14px rgba(90,50,140,.14)}
+.msg.me{background:#8cf0c6;color:#08372a}
+.dots i{background:#7048e8}
+.thought span:first-child{background:linear-gradient(150deg,#fff,#f0e9ff);border:3px solid #b7a2ff;box-shadow:0 10px 30px rgba(112,72,232,.18)}
+.thought span:last-child{background:linear-gradient(150deg,#7df2d0,#ffe45c);color:#22124f}
+.night{filter:grayscale(1) brightness(.6)}
+.tile{background:#fff;color:#2b1e5c;box-shadow:0 6px 0 #b7a2ff,0 8px 20px rgba(90,50,140,.18)}
+.slot{border-color:#f26b00}
+.paper{box-shadow:0 22px 55px rgba(120,60,150,.25)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;width:min(760px,92vw)}
+.tileb{background:#fff;border-radius:24px;padding:20px;text-align:right;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(120,60,150,.18);border:3px solid var(--c);transition:transform .2s}
+.tileb:hover{transform:translateY(-4px)}.tileb i{font-style:normal;font-size:38px}.tileb b{display:block;font-size:20px}.tileb small{display:block;font-size:15px;opacity:.75}
+.picks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.chip{background:#fff;border:2px solid #b7a2ff;border-radius:99px;padding:9px 16px;font-size:17px}.chip[aria-pressed=true]{background:linear-gradient(100deg,#f26b00,#ef3d7b);border-color:transparent;color:#fff;font-weight:600}
+.tileb.dim{opacity:.45;box-shadow:none}
+.tileb.now{grid-column:1/-1;order:-1;position:relative;background:linear-gradient(100deg,#f26b00,#ef3d7b);color:#fff;border-color:#fff;padding:30px 24px;box-shadow:0 0 0 5px #ffd23f,0 16px 40px rgba(239,61,123,.45);animation:beat 1.4s ease-in-out infinite}
+.tileb.now i{font-size:54px}.tileb.now b{font-size:28px}.tileb.now:after{content:"👈 לכאן!";margin-inline-start:auto;font:800 22px Rubik,Arial;background:#fff;color:#d6286a;border-radius:99px;padding:8px 16px;white-space:nowrap}
+@keyframes beat{50%{transform:scale(1.035)}}
+.fbk{display:flex;flex-direction:column;gap:8px;width:min(520px,90vw);text-align:right}.fbk div{background:#fff;border-radius:16px;padding:10px 16px;border-right:10px solid var(--c);box-shadow:0 5px 16px rgba(90,50,140,.14);font-size:17px}.fbk small{display:block;font-size:15px;opacity:.8}
+.codef{display:flex;flex-direction:column;gap:10px;align-items:center;font-size:20px;font-weight:600}.codef div{display:flex;gap:10px}.codef input{width:150px;text-align:center;font:600 30px Rubik,Arial;letter-spacing:6px;border-radius:18px;border:3px solid #b7a2ff;background:#fff;color:#2b1e5c;direction:ltr}
+.back{position:fixed;top:10px;right:10px;z-index:20;background:#fff;border-radius:99px;padding:8px 18px;box-shadow:0 5px 18px rgba(90,50,140,.2);font-weight:600}
+@media(max-width:860px){.duo .phone{height:46vh}.wrap{padding-top:9vh;padding-bottom:6vh}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="fx"></canvas>
+<div id="notes"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const app=$('#app');
+const words=(t)=>t.split(' ').map((w,i)=>`<span class="word" style="animation-delay:${.25+i*.16}s">${w}</span>`).join(' ');
+
+/* particles */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function burst(x=innerWidth/2,y=innerHeight/2,n=170){const c=['#ffd166','#ff6b6b','#4ef0c0','#8b6cff','#fff'];for(let i=0;i<n;i++){const a=Math.random()*7,s=3+Math.random()*13;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,r:2+Math.random()*5,c:c[i%5],l:90+Math.random()*50})}}
+const dust=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),s:.0003+Math.random()*.0008,r:Math.random()*2}));
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(112,72,232,.22)';for(const d of dust){d.y-=d.s;if(d.y<0)d.y=1;cx.beginPath();cx.arc(d.x*cv.width,d.y*cv.height,d.r,0,7);cx.fill()}
+parts=parts.filter(p=>p.l-->0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.98;cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/40);cx.fillRect(p.x,p.y,p.r*2,p.r*3)}cx.globalAlpha=1;requestAnimationFrame(loop)})();
+
+let timers=[];const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function chat(box,list,gap=1500){let t=300;list.forEach(([who,text])=>{if(who==='noa'){later(()=>{box.insertAdjacentHTML('beforeend','<div class="dots"><i></i><i></i><i></i></div>');box.scrollTop=1e5},t);t+=900}
+later(()=>{$('.dots',box)?.remove();box.insertAdjacentHTML('beforeend',`<div class="msg ${who}">${text}</div>`);box.scrollTop=1e5},t);t+=gap})}
+const phone=(time)=>`<div class="phone"><div class="screen"><div class="head"><div class="ava">נ</div><div><b style="font-size:20px">נועה</b><div style="opacity:.7;font-size:14px">מחוברת · ${time}</div></div></div><div class="chat" aria-live="polite"></div></div></div>`;
+
+const game={n:'הכיתה מצביעה על תשובה לפני שלוחצים. אחרי כל בחירה: למה זה עבד או לא? להשוות להודעה שכתבו בתחילת השיעור. (9 דק\')',
+ h:`<div class="aura"></div><div class="wrap duo">${phone('23:58')}<div class="col" style="flex:1"><span class="tag">ההחלטה שלך</span><h2>מה שולחים?</h2><div>הסוללה של נועה<div class="meter" style="width:min(420px,80vw)"><i style="width:20%"></i></div></div><div class="opts"></div></div></div>`,
+ go:s=>{const box=$('.chat',s),o=$('.opts',s),bar=$('.meter i',s);let step=0,p=20;
+ const q=[[['שטויות, יהיה בסדר!',-5,'אתם לא מבינים'],['מה בדיוק היה קשה במבחן?',25,'בעיקר השאלות בפונקציות. באלגברה הסתדרתי'],['נכון, מתמטיקה זה לא לכולם',-15,'ידעתי']],
+ [['אז לא הכול נכשל. מה עזר לך באלגברה?',30,'תרגלתי עם שירה. לא חשבתי על זה'],['את חייבת לגשת, אין ברירה',-10,'תפסיקו'],['גם אני נכשלתי פעם',5,'כן?']],
+ [['רוצה לתרגל פונקציות עם שירה פעם אחת, ואז להחליט?',25,'אולי... פעם אחת אני יכולה'],['תעשי מה שבא לך',-10,'טוב'],['את הכי חכמה שיש!',0,'זה לא עוזר']]];
+ chat(box,[['noa','אז? אין טעם, נכון?']]);
+ function ask(){o.innerHTML='';if(step>=q.length){o.innerHTML=`<div class="glass">${p>=80?'<h2 class="grad">״אולי אנסה״</h2><p>מה בתשובות החזיר לה תחושת שליטה?</p>':'<p>נועה עדיין תקועה. מה אפשר לשאול אחרת?</p><button class="btn">לנסות שוב</button>'}</div>`;if(p>=80)burst();else $('button',o).onclick=()=>show(cur);return}
+ [...q[step]].sort(()=>Math.random()-.5).forEach(([t,d,r])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{o.innerHTML='';p=Math.min(100,Math.max(5,p+d));bar.style.width=p+'%';step++;chat(box,[['me',t],['noa',r]],900);later(ask,2800)};o.append(b)})}ask()}};
+/* ---------- student experiment ---------- */
+function student(){
+ app.innerHTML=`<section class="scene on"><div class="aura"></div><div class="wrap" id="w"></div></section>`;const w=$('#w');
+ const ask=()=>w.innerHTML=`<h2>באיזה יום בחודש נולדת?</h2><div class="cards"><button class="btn" data-g="0">יום זוגי</button><button class="btn" data-g="1">יום אי־זוגי</button></div>`;
+ ask();$$('.btn',w).forEach(b=>b.onclick=()=>run(+b.dataset.g));
+ function run(g){const list=[g===0?{l:'צגטזס',a:[]}:{l:'פרס',a:['ספר']},g===0?{l:'קחזטע',a:[]}:{l:'תיב',a:['בית']},{l:'להחהצ',a:['הצלחה']}];let i=0,solved=false,iv;
+  function puzzle(){const it=list[i];let pick=[],left=30;w.innerHTML=`<span class="tag">מילה ${i+1} מתוך 3</span><h2 id="t">30</h2><p>לחצו על האותיות לפי הסדר</p><div class="tiles" id="slots"></div><div class="tiles" id="letters">${[...it.l].map((c,k)=>`<button class="tile" data-k="${k}">${c}</button>`).join('')}</div><p id="m" aria-live="polite">&nbsp;</p><div class="cards"><button class="round" id="clr" style="width:auto;border-radius:99px;padding:0 22px;font-size:18px">מחיקה</button><button class="round" id="skip" style="width:auto;border-radius:99px;padding:0 22px;font-size:18px">מוותרים</button></div>`;
+   const draw=()=>{$('#slots').innerHTML=[...it.l].map((_,k)=>`<div class="slot">${pick[k]!==undefined?it.l[pick[k]]:''}</div>`).join('');$$('.tile').forEach(t=>t.classList.toggle('used',pick.includes(+t.dataset.k)))};draw();
+   const next=ok=>{clearInterval(iv);if(i===2)solved=ok;$$('button',w).forEach(b=>b.disabled=true);$('#m').textContent=ok?'נכון!':'עוברים הלאה';if(ok)burst();setTimeout(()=>{++i<3?puzzle():end()},1100)};
+   $$('.tile').forEach(t=>t.onclick=()=>{const k=+t.dataset.k;if(pick.includes(k))return;pick.push(k);draw();if(pick.length===it.l.length){if(it.a.includes(pick.map(p=>it.l[p]).join('')))next(true);else{$('#m').textContent='לא נכון, נסו שוב';setTimeout(()=>{pick=[];draw()},500)}}});
+   $('#clr').onclick=()=>{pick=[];draw()};$('#skip').onclick=()=>next(false);
+   iv=setInterval(()=>{$('#t').textContent=--left;if(left<=0)next(false)},1000)}
+  function end(){const c=g===0?['סגול','#8b6cff']:['כתום','#e56a00'];w.innerHTML=`<h2>הצבע שלך: <span style="color:${c[1]}">${c[0]}</span></h2><div style="width:150px;height:150px;border-radius:50%;background:${c[1]};box-shadow:0 0 90px ${c[1]}"></div><p>המילה השלישית: <b>${solved?'פתרת':'לא נפתרה'}</b></p><p>אל תגלו לאחרים. מחכים לחשיפה על המסך.</p><button class="btn" id="done">לתפריט</button>`;$('#done').onclick=menu}
+  puzzle()}
+}
+
+/* sorting game */
+const OMER='עומר עבר לבית ספר חדש. כבר חודש שהוא יושב לבד בהפסקות.';
+const G=['קלינית','מניעתית','מיטבית'];
+const ITEMS=[['עומר כבר לא ישן ומסרב להגיע. נפגשים איתו כדי להבין את הבעיה ולטפל בה',0],['לפני שמגיע תלמיד חדש, מצמידים לו חונך כדי שלא יישאר לבד',1],['עומר מצלם מעולה. מזמינים אותו לתעד את הטיול השכבתי',2],['מאבחנים חרדה חברתית ומתחילים סדרת שיחות טיפוליות',0],['סדנה לכל הכיתה נגד חרם, לפני שמתחילה הדרה',1],['שואלים את עומר איפה בעבר התחבר בקלות, ובונים על זה',2],['מפנים לטיפול כי הבדידות כבר פוגעת בתפקוד',0],['עוקבים אחרי תלמידים חדשים כדי לזהות סימני סיכון בזמן',1],['מטפחים בכיתה תרבות שבה כל אחד תורם את החוזקה שלו',2]];
+function sorting(box){let i=0,score=0;const list=[...ITEMS].sort(()=>Math.random()-.5);
+ function ask(){if(i>=list.length){box.innerHTML='<div class="glass"><h2 class="grad">'+score+' מתוך '+list.length+'</h2><p style="margin:auto">איזו פעולה הייתם עושים ראשונה בשביל עומר, ולמה?</p></div>';if(score>=7)burst();return}
+  box.innerHTML='<span class="tag">'+(i+1)+' / '+list.length+'</span><div class="glass"><p style="margin:auto">'+list[i][0]+'</p></div><div class="picks">'+G.map((g,k)=>'<button class="btn" data-k="'+k+'">'+g+'</button>').join('')+'</div><p class="fb" aria-live="polite">&nbsp;</p>';
+  $$('.btn',box).forEach(b=>b.onclick=()=>{$$('.btn',box).forEach(x=>x.disabled=true);const ok=+b.dataset.k===list[i][1];if(ok)score++;$('.fb',box).textContent=ok?'✓ נכון':'✗ זו הגישה ה'+G[list[i][1]];later(()=>{i++;ask()},ok?900:2200)})}
+ ask()}
+
+
+const page=(inner,cls)=>{app.innerHTML='<section class="scene on"><div class="aura"></div><div class="wrap '+(cls||'')+'">'+inner+'</div></section>'};
+const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+function back(){app.insertAdjacentHTML('beforeend','<button class="back">→ לתפריט</button>');$('.back').onclick=menu}
+let cur=0;
+function talk(){stop();app.innerHTML='<section class="scene on">'+game.h+'</section>';back();game.go($('.scene'))}
+function show(){talk()}
+
+function sortPage(){stop();page('<h2>אירוע אחד, <span class="grad">שלוש עיניים</span></h2><p>'+OMER+'</p><div id="game" style="display:flex;flex-direction:column;gap:2vh;align-items:center;width:100%"></div>');back();sorting($('#game'))}
+
+const CARDS=[
+['חוסר אונים נרכש','מצב פסיכולוגי הנוצר בעקבות חוויות מרובות של היעדר שליטה, בהן אין לאדם יכולת לשנות מצב בלתי נעים.'],
+['אופטימיות נרכשת','אפשר ללמוד לראות קושי כזמני, נקודתי ובר שינוי.'],
+['פסיכולוגיה חיובית','חקירה מדעית של תפקוד מיטבי, המתמקדת במה שמוביל לאושר, הגשמה ושגשוג.'],
+['הזרם השלישי','הגישה ההומניסטית (רוג׳רס ומאסלו) והגישה האקזיסטנציאליסטית (פרנקל).'],
+['מרטין סליגמן, 1998','כנשיא האגודה הפסיכולוגית האמריקנית השיק את הפסיכולוגיה החיובית.'],
+['שלושה עמודי תווך','רגשות חיוביים, תכונות וחוזקות חיוביות, מוסדות חיוביים.'],
+['הגישה הקלינית־טיפולית','מתמקדת בבעיה שכבר התעוררה, באבחון ובטיפול.'],
+['הגישה המניעתית','פועלת מראש ומצמצמת גורמי סיכון.'],
+['הגישה המיטבית','מתמקדת בחוזקות ובקידום גורמי בריאות.']];
+function cards(){stop();let i=0;const draw=()=>{const c=CARDS[i];page('<span class="tag">כרטיס '+(i+1)+' מתוך '+CARDS.length+' · לחצו כדי להפוך</span><button class="thought"><b><span><div><strong>'+c[0]+'</strong></div></span><span><div>'+c[1]+'</div></span></b></button><div class="cards"><button class="btn" id="pv">הקודם</button><button class="btn" id="nx">הבא</button></div>');back();$('.thought').onclick=e=>e.currentTarget.classList.toggle('f');$('#pv').onclick=()=>{i=(i+CARDS.length-1)%CARDS.length;draw()};$('#nx').onclick=()=>{i=(i+1)%CARDS.length;draw()}};draw()}
+
+/* [question, correct, wrong, wrong, why] */
+const QUIZ=[
+['דן נכשל כמה פעמים והפסיק להגיש עבודות, גם כשהמטלה קלה. זה:','חוסר אונים נרכש','גישה מניעתית','אופטימיות נרכשת','חוויות חוזרות של חוסר שליטה גרמו לו להפסיק לנסות.'],
+['מה החזיק את הפיל הבוגר ליד היתד?','האמונה שאין טעם לנסות','עוצמת היתד','העייפות','הוא למד כגור שלא יצליח, והפסיק לבדוק.'],
+['מי השיק את הפסיכולוגיה החיובית ב־1998?','מרטין סליגמן','ויקטור פרנקל','קרל רוג׳רס','סליגמן, כנשיא האגודה הפסיכולוגית האמריקנית.'],
+['איזה מהבאים אינו אחד משלושת עמודי התווך?','אבחון הפרעות','רגשות חיוביים','מוסדות חיוביים','אבחון שייך לגישה הקלינית.'],
+['סדנה נגד חרם לפני שמתחילה הדרה היא דוגמה לגישה:','מניעתית','קלינית','מיטבית','פועלים מראש כדי לצמצם סיכון.'],
+['״בוא נבנה על מה שכבר הצלחת בו״ מתאים לגישה:','מיטבית','מניעתית','קלינית','המוקד הוא בחוזקות האדם.'],
+['פסיכולוגיה חיובית היא:','תחום מדעי מבוסס מחקר','לחשוב חיובי והכול יסתדר','תחליף לכל טיפול','היא משלימה גישות אחרות ואינה ״חשיבה חיובית״.']];
+const ENTRY=[
+['מהו חוסר אונים נרכש?','מצב שנוצר אחרי חוויות חוזרות של חוסר שליטה, ומפסיקים לנסות','תכונה מולדת של עצלות','מצב רוח רע שעובר מעצמו','הוא נלמד מניסיון, ולכן אדם מפסיק לנסות גם כשאפשר להצליח.'],
+['למה הפיל הבוגר לא ברח?','הוא זכר שניסה ונכשל, והאמין שאינו יכול','היתד הייתה חזקה ממנו','היה לו נוח בקרקס','המחסום הוא באמונה, לא ביתד.'],
+['מה ניקי לימדה את אביה?','שאפשר להחליט להשתנות','שלא כדאי לעבוד בגינה','שכעס הוא תמיד מועיל','אם היא הפסיקה לקטר, גם הוא יכול להפסיק להיות זועף.'],
+['על איזה רקע צמחה הפסיכולוגיה החיובית?','אחרי השואה, ומתוך אכזבה מההתמקדות בחולי','בעקבות המצאת המחשב','כדי להחליף את הרפואה','עלה צורך לחקור גם את כוחות האדם.'],
+['אילו שתי גישות נמצאות ב״זרם השלישי״?','ההומניסטית והאקזיסטנציאליסטית','הקלינית והמניעתית','הפסיכואנליטית וההתנהגותית','רוג׳רס ומאסלו בהומניסטית, פרנקל באקזיסטנציאליסטית.'],
+['מי השיק את הפסיכולוגיה החיובית ב־1998?','מרטין סליגמן','זיגמונד פרויד','אברהם מאסלו','סליגמן, כנשיא האגודה הפסיכולוגית האמריקנית.'],
+['מהם שלושת עמודי התווך?','רגשות חיוביים, תכונות וחוזקות, מוסדות חיוביים','אבחון, טיפול ומעקב','זיכרון, קשב ולמידה','כך הגדיר סליגמן את תחומי המחקר המרכזיים.']];
+/* [topic, question numbers, what to review] */
+const TOPICS=[
+['חוסר אונים נרכש',[0,1],'חוויות חוזרות של חוסר שליטה מלמדות להפסיק לנסות. היזכרו בפיל ובניסוי.'],
+['אופטימיות נרכשת',[2],'כמו שלומדים חוסר אונים, אפשר ללמוד גם להשתנות. היזכרו בניקי.'],
+['המקורות של הפסיכולוגיה החיובית',[3,4],'הרקע שאחרי השואה והזרם השלישי: ההומניסטי והאקזיסטנציאליסטי.'],
+['סליגמן והגדרת התחום',[5,6],'1998, ושלושת עמודי התווך: רגשות, חוזקות ומוסדות חיוביים.']];
+function feedback(res){const rows=TOPICS.map(([t,ids,tip])=>{const n=ids.filter(k=>res[k]).length;return{t,tip,l:n===ids.length?2:n?1:0}});
+ const weak=rows.filter(r=>r.l<2).length,all=weak===0?'הבסיס מפרק 1 יושב אצלך היטב. אפשר להמשיך!':weak<3?'חלק גדול מהחומר כבר אצלך. כדאי לחזור על מה שמסומן.':'זה בסדר גמור, בשביל זה כרטיס כניסה. שימו לב במיוחד לנושאים המסומנים.';
+ return '<p>'+all+'</p><div class="fbk">'+rows.map(r=>'<div style="--c:'+['#ef3d7b','#f5b000','#00a892'][r.l]+'"><strong>'+['🔁 כדאי לחזור','🟡 כמעט','✅ יודעים'][r.l]+': '+r.t+'</strong>'+(r.l<2?'<small>'+r.tip+'</small>':'')+'</div>').join('')+'</div>'}
+function quiz(list=QUIZ){stop();let i=0,score=0;const res=[];const ask=()=>{if(i>=list.length){page('<h1 class="grad">'+score+' / '+list.length+'</h1>'+(list===ENTRY?feedback(res):'<p>'+(score>=6?'מעולה!':'כדאי לחזור למה שכתבתם במחברת ולנסות שוב.')+'</p>')+'<button class="btn" id="again">שוב</button>');back();$('#again').onclick=()=>quiz(list);if(score>=6)burst();return}
+ const [q,a,b,c,why]=list[i];page('<span class="tag">שאלה '+(i+1)+' מתוך '+list.length+'</span><div class="glass"><p style="margin:auto">'+q+'</p></div><div class="opts"></div><div id="fb" aria-live="polite"></div>');back();
+ [a,b,c].sort(()=>Math.random()-.5).forEach(o=>{const el=document.createElement('button');el.className='opt';el.textContent=o;el.onclick=()=>{$$('.opt').forEach(x=>{x.disabled=true;if(x.textContent===a)x.style.background='#8cf0c6'});res[i]=o===a;if(o===a)score++;else el.style.background='#ffc4d4';$('#fb').innerHTML='<p>'+why+'</p><button class="btn" id="go">הלאה</button>';$('#go').onclick=()=>{i++;ask()};$('#go').scrollIntoView({block:'nearest'})};$('.opts').append(el)})};ask()}
+
+const SIX=[
+['חוכמה וידע',[['יצירתיות','אני נהנה/ית להמציא דרכים חדשות לעשות דברים'],['סקרנות','מעניין אותי לגלות איך ולמה דברים קורים'],['שיקול דעת','לפני החלטה אני בודק/ת כמה צדדים'],['אהבת למידה','כיף לי ללמוד משהו חדש גם בלי ציון'],['ראיית התמונה הרחבה','חברים באים אליי להתייעץ']]],
+['אומץ',[['אומץ לב','אני אומר/ת את דעתי גם כשזה לא קל'],['התמדה','אני מסיים/ת מה שהתחלתי גם כשקשה'],['יושר','חשוב לי להגיד אמת ולהיות מי שאני'],['חיוניות','אני ניגש/ת לדברים עם אנרגיה והתלהבות']]],
+['אנושיות',[['אהבה','יש לי קשרים קרובים שאני משקיע/ה בהם'],['טוב לב','אני אוהב/ת לעזור גם בלי שביקשו'],['אינטליגנציה חברתית','אני קולט/ת מה אחרים מרגישים']]],
+['צדק',[['עבודת צוות','בקבוצה אני עושה את החלק שלי ויותר'],['הוגנות','חשוב לי שכולם יקבלו יחס שווה'],['מנהיגות','אני יודע/ת לארגן אנשים סביב מטרה']]],
+['מתינות',[['סלחנות','אני מסוגל/ת לתת הזדמנות שנייה'],['ענווה','לא חשוב לי להתרברב בהצלחות שלי'],['זהירות','אני חושב/ת על התוצאות לפני שאני פועל/ת'],['ויסות עצמי','אני מצליח/ה לעצור את עצמי כשצריך']]],
+['נשגבות',[['הערכת יופי','מוזיקה, טבע או אמנות מרגשים אותי'],['הכרת תודה','אני שם/ה לב לדברים טובים ומודה עליהם'],['תקווה','אני מאמין/ה שאפשר לשפר את המצב'],['הומור','אני אוהב/ת להצחיק ולראות את הצד המשעשע'],['רוחניות','יש לי תחושה של משמעות או מטרה גדולה ממני']]]];
+const ITEMSV=SIX.flatMap(([m,l])=>l.map(([name,q])=>({m,name,q})));
+function strengths(){stop();const ans=[];let i=0;const order=[...ITEMSV].sort(()=>Math.random()-.5);
+ const intro=()=>{page('<h2>שאלון <span class="grad">החוזקות שלי</span></h2><p>24 משפטים, כ־4 דקות. אין תשובות נכונות. התוצאה נשארת רק בטלפון שלך.</p><p style="font-size:15px">זה שאלון קצר לחשיבה עצמית, לא אבחון ולא המבחן המדעי.</p><button class="btn" id="st">להתחיל</button><div id="old"></div><a href="https://www.viacharacter.org" target="_blank" rel="noopener">רשות: השאלון הרשמי באתר VIA (באישור הורים)</a>');back();$('#st').onclick=ask;try{const o=localStorage.getItem('strengths5');if(o)$('#old').innerHTML='<p>בפעם הקודמת: <strong></strong></p>',$('#old strong').textContent=o}catch(e){}};
+ const ask=()=>{if(i>=order.length)return done();page('<span class="tag">'+(i+1)+' / '+order.length+'</span><div class="meter" style="width:min(420px,80vw)"><i style="width:'+(i/order.length*100)+'%"></i></div><div class="glass"><h2 style="font-size:28px">'+order[i].q+'</h2></div><p>כמה זה מתאים לך?</p><div class="opts">'+[[5,'מאוד מתאים'],[4,'די מתאים'],[3,'ככה ככה'],[2,'קצת'],[1,'לא מתאים']].map(([v,x])=>'<button class="opt" data-v="'+v+'">'+x+'</button>').join('')+'</div>');back();$$('.opt').forEach(b=>b.onclick=()=>{ans.push({...order[i],v:+b.dataset.v,r:Math.random()});i++;ask()})};
+ const done=()=>{const top=[...ans].sort((a,b)=>b.v-a.v||a.r-b.r).slice(0,5);try{localStorage.setItem('strengths5',top.map(x=>x.name).join(' · '))}catch(e){}
+  page('<h2>5 החוזקות <span class="grad">הבולטות שלך</span></h2><div class="glass">'+top.map((x,k)=>'<p style="margin:auto"><strong>'+(k+1)+'. '+x.name+'</strong> · '+x.m+'</p>').join('')+'</div><span class="tag">שש המידות אצלך</span><div style="width:min(440px,86vw)">'+SIX.map(([m])=>{const l=ans.filter(a=>a.m===m),av=l.reduce((s,a)=>s+a.v,0)/l.length;return '<div style="text-align:right;margin-bottom:8px">'+m+'<div class="meter" style="width:100%;height:16px"><i style="width:'+av*20+'%"></i></div></div>'}).join('')+'</div><p>כתבו במחברת: חוזקה אחת מהרשימה ומתי היא עזרה לכם. אם כמה יצאו שוות, בחרו את המתאימה לכם.</p><button class="btn" id="again">שוב</button>');back();$('#again').onclick=strengths};
+ intro()}
+
+const MENU=[
+['פרק 1',[['🧩','ניסוי שלוש המילים','רק כשהמורה אומרת','#f26b00',()=>{stop();student()}],['💬','מה עונים לנועה?','בחרו תשובה וראו מה קורה','#ef3d7b',talk]]],
+['פרק 2',[['🧭','אירוע אחד, שלוש עיניים','מיינו לפי הגישות','#00a892',sortPage],['💪','שאלון החוזקות שלי','24 משפטים, 4 דקות','#ef7d00',strengths]]],
+['חזרה',[['🃏','כרטיסיות','המושגים בשני צדדים','#7048e8',cards],['✅','בוחן קצר','7 שאלות עם משוב','#e0a800',quiz]]],['כניסה',[['🎟️','כרטיס כניסה','7 שאלות על פרק 1','#3a86ff',()=>quiz(ENTRY)]]]];
+/* classroom codes: keep a tidy screen, not a security measure */
+const CODES={'1701':[0],'2302':[1],'3403':[3],'4504':[2],'5605':[4,5],'1203':[6],'9090':[0,1,2,3,4,5,6]};
+let now=[];try{now=JSON.parse(localStorage.getItem('noaNow')||'[]')}catch(e){}
+let open=[];try{open=JSON.parse(localStorage.getItem('noaOpen')||'[]')}catch(e){}
+function menu(msg){stop();const all=MENU.flatMap(([h,items])=>items);
+ page('<h1>פסיכולוגיה <span class="grad">חיובית</span></h1><p><b>אפליקציה לתלמידים</b></p><form class="codef" id="cf"><label for="code">הקלידו את הקוד מהלוח</label><div><input id="code" inputmode="numeric" autocomplete="off" maxlength="4"><button class="btn">פתיחה</button></div><p aria-live="polite" style="font-size:16px">'+(typeof msg==='string'?msg:'&nbsp;')+'</p></form>'+(open.length?'<div class="menu">'+[...open].sort().map(k=>{const x=all[k];return x?'<button class="tileb'+(now.length?(now.includes(k)?' now':' dim'):'')+'" style="--c:'+x[3]+'" data-k="'+k+'"><i>'+x[0]+'</i><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>':''}).join('')+'</div>':''));
+ $$('.tileb').forEach(t=>t.onclick=()=>all[+t.dataset.k][4]());
+ $('#cf').onsubmit=e=>{e.preventDefault();const got=CODES[$('#code').value.trim()];if(!got)return menu('הקוד לא נכון. בדקו שוב.');open=[...new Set([...open,...got])];now=got.length>2?[]:got;try{localStorage.setItem('noaOpen',JSON.stringify(open));localStorage.setItem('noaNow',JSON.stringify(now))}catch(x){}menu('נפתח! לחצו על התרגיל המודגש.');$('.tileb.now')?.scrollIntoView({block:'nearest'})}}
+menu();
+</script>
+</body>
+</html>
