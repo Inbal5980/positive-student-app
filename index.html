@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>פסיכולוגיה חיובית - אפליקציה לתלמידים</title>
-<meta name="claude:search" content="אפליקציית תרגול לתלמידים בפסיכולוגיה חיובית: חידות מילים, שיחה עם דמות בשם נועה, משחק מיון של שלוש גישות, כרטיסיות חזרה ובוחן קצר. עיצוב צבעוני לטלפון.">
+<meta name="claude:search" content="אפליקציית תרגול לתלמידים בפסיכולוגיה חיובית: חידות מילים, שיחה עם דמות בשם נועה, משחק מיון של שלוש גישות, כרטיסיות חזרה וכרטיס כניסה. עיצוב צבעוני לטלפון.">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b0920;--coral:#ff6b6b;--gold:#ffd166;--mint:#4ef0c0;--violet:#8b6cff;--white:#fdfbff}
@@ -231,17 +231,6 @@ function counts(s){const c=$$('.emc',s),v=c.map(()=>0);
  c.forEach((d,i)=>{const f=$('input',d);$$('button',d).forEach(b=>b.onclick=()=>{v[i]=Math.max(0,v[i]+ +b.dataset.d);f.value=v[i];paint()});f.oninput=()=>{v[i]=Math.max(0,Math.min(45,+f.value||0));paint()}})}
 
 const DEF=['רפאלה בילסקי','טל בן־שחר','סוניה ליובומירסקי','מרטין סליגמן'];
-/* lyrics stay in this browser only: pasted and marked by the teacher */
-const SM={P:['רגשות חיוביים','#ffd0e0'],E:['מעורבות','#ffe0b8'],R:['יחסים','#bff0e4'],M:['משמעות','#ddd0ff'],A:['הישגים','#fff0a8']};
-function songMarks(s){const box=$('.song',s);let data=null;try{data=JSON.parse(localStorage.getItem('songMarks'))}catch(e){}
- const save=()=>{try{localStorage.setItem('songMarks',JSON.stringify(data))}catch(e){}};
- const paste=()=>{box.innerHTML='<p>למורה, לפני השיעור: הדביקו כאן את מילות השיר, שורה אחרי שורה.</p><textarea></textarea><button class="btn">שמירה וסימון</button>';const t=$('textarea',box);t.onkeydown=e=>e.stopPropagation();$('button',box).onclick=()=>{const l=t.value.split('\\n').map(x=>x.trim()).filter(Boolean);if(!l.length)return;data=l.map(x=>[x,'']);save();view('edit')}};
- const view=mode=>{const edit=mode==='edit',show=mode!=='hide';
-  box.innerHTML=(edit?'<p>לחצו על שורה כדי לסמן. כל לחיצה מחליפה מרכיב.</p>':'')+'<div class="legend">'+Object.entries(SM).map(([k,v])=>'<span style="background:'+v[1]+'"><b>'+k+'</b> '+v[0]+'</span>').join('')+'</div><div class="lines"></div><div class="picks">'+(edit?'<button class="lk" id="done">סיימתי</button><button class="lk" id="again">להדביק מחדש</button>':'<button class="btn" id="rev">'+(show?'להסתיר את הסימון':'לחשוף את הסימון')+'</button><button class="lk" id="ed">עריכת סימון</button>')+'</div>';
-  const L=$('.lines',box);data.forEach(r=>{const b=document.createElement('button');b.disabled=!edit;const paint=()=>{const m=show&&SM[r[1]];b.style.background=m?m[1]:'transparent';b.textContent=r[0]+(m?'  ('+r[1]+')':'')};paint();b.onclick=()=>{const k=['','P','E','R','M','A'];r[1]=k[(k.indexOf(r[1])+1)%k.length];save();paint()};L.appendChild(b)});
-  if(edit){$('#done',box).onclick=()=>view('hide');$('#again',box).onclick=paste}else{$('#rev',box).onclick=()=>view(show?'hide':'show');$('#ed',box).onclick=()=>view('edit')}};
- data?view('hide'):paste()}
-
 
 let actPic=null;
 const page=(inner,cls)=>{app.innerHTML='<section class="scene on"><div class="aura"></div><div class="wrap '+(cls||'')+'">'+(actPic===null?'':'<img class="actpic" alt="" src="'+PICS[actPic]+'">')+inner+'</div></section>'};
@@ -328,7 +317,7 @@ function permaPage(){stop();const ans=[];let i=0;const qs=PERMA.flatMap((p,k)=>p
 const MENU=[
 ['פרק 1',[['🧩','ניסוי שלוש המילים','רק כשהמורה אומרת','#f26b00',()=>{stop();student()}],['💬','מה עונים לנועה?','בחרו תשובה וראו מה קורה','#ef3d7b',talk]]],
 ['פרק 2',[['🧭','התיק של יונתן','למי מהיועצים שייכת כל פעולה?','#00a892',sortPage],['💪','שאלון החוזקות שלי','24 משפטים, 4 דקות','#ef7d00',strengths]]],
-['חזרה',[['🃏','כרטיסיות','המושגים בשני צדדים','#7048e8',cards],['✅','בוחן קצר','7 שאלות עם משוב','#e0a800',quiz]]],['כניסה',[['🎟️','כרטיס כניסה','7 שאלות על פרק 1','#3a86ff',()=>quiz(ENTRY)]]],
+['חזרה',[['🃏','כרטיסיות','המושגים בשני צדדים','#7048e8',cards],['✅','כרטיס כניסה','7 שאלות על פרק 2','#e0a800',quiz]]],['כניסה',[['🎟️','כרטיס כניסה','7 שאלות על פרק 1','#3a86ff',()=>quiz(ENTRY)]]],
 ['פרק 3',[['🌻','איזה מרכיב?','מיון לפי PERMA','#e0a800',sort3Page],['🌈','מד האושר שלי','10 משפטים, 3 דקות','#7048e8',permaPage]]]];
 /* classroom codes: keep a tidy screen, not a security measure */
 const CODES={'1701':[0],'2302':[1],'3403':[3],'4504':[2],'5605':[4,5],'1203':[6],'8503':[7],'6606':[8,7],'9090':[0,1,2,3,4,5,6,7,8]};
